@@ -1,7 +1,7 @@
 package com.travelplanner.travel_planner_backend.exception;
 
 import com.travelplanner.travel_planner_backend.controller.HealthController;
-import com.travelplanner.travel_planner_backend.utils.ApiResponse;
+import com.travelplanner.travel_planner_backend.dto.response.ApiResponse;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.test.web.servlet.MockMvc;

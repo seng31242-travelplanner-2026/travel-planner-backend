@@ -1,11 +1,11 @@
 
 # Backend Architecture and Coding Standards
 
-**Project:** Travel Planner  
-**Team:** Pixel Engineers  
-**User Story:** US05 – Establish Backend Architecture  
-**Author:** Thanaraj  
-**Date:** 2026-12-21  
+**Project:** Travel Planner\
+**Team:** Pixel Engineers\
+**User Story:** US05 – Establish Backend Architecture\
+**Author:** Thanaraj\
+**Date:** 2026-12-21\
 **Status:** Proposed for Team Review
 
 ## 1. Purpose
@@ -56,6 +56,9 @@ com.travelplanner.travel_planner_backend/
 ├── config/
 ├── controller/
 ├── dto/
+│   ├── request/
+│   └── response/
+│       └── ApiResponse.java
 ├── entity/
 ├── exception/
 ├── mapper/
@@ -72,14 +75,16 @@ com.travelplanner.travel_planner_backend/
 |---|---|
 | config | Application and framework configurations |
 | controller | REST API request and response handling |
-| dto | Request and response data transfer objects |
+| dto | Data transfer objects |
+| dto.request | Incoming API request data |
+| dto.response | Outgoing API response data and standardized API response models |
 | entity | Database entity definitions |
 | exception | Custom exceptions and global exception handling |
 | mapper | Conversion between entities and DTOs |
 | repository | Database access operations |
 | service | Business service interfaces |
 | service.serviceimpl | Business service implementations |
-| utils | Shared utility classes and standard API responses |
+| utils | Shared reusable utility classes and helper methods |
 
 Empty packages are maintained using meaningful `package-info.java` files instead of `.gitkeep` files.
 
@@ -182,6 +187,10 @@ Database mapping conventions must align with the agreed database schema.
 
 DTOs define the data exchanged between API clients and backend services.
 
+The DTO package is divided into `request` and `response` subpackages to maintain a clear separation between incoming API requests and outgoing API responses.
+
+The generic `ApiResponse` model is maintained inside the `dto.response` package.
+
 Developers should:
 
 - Separate request DTOs from response DTOs when their fields differ.
@@ -228,8 +237,6 @@ Utility classes should:
 - Avoid direct database access.
 - Avoid unnecessary mutable global state.
 
-The standard `ApiResponse` class is maintained inside this package.
-
 ## 13. Standard API Response
 
 All new business-related REST API endpoints should follow the standardized response structure.
@@ -260,7 +267,7 @@ All new business-related REST API endpoints should follow the standardized respo
 The reusable response structure is implemented in:
 
 ```text
-utils/ApiResponse.java
+dto/response/ApiResponse.java
 ```
 
 It provides generic response data and factory methods for successful and unsuccessful responses.
@@ -466,6 +473,8 @@ Developers should:
 | Service implementation package | Established |
 | Entity package | Established |
 | DTO package | Established |
+| Request DTO package | Established |
+| Response DTO package | Established |
 | Mapper package | Established |
 | Utility package | Established |
 | Standard API response | Implemented |

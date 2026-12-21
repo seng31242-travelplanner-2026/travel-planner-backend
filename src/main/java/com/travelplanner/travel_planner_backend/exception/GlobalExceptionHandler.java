@@ -1,6 +1,6 @@
 package com.travelplanner.travel_planner_backend.exception;
 
-import com.travelplanner.travel_planner_backend.utils.ApiResponse;
+import com.travelplanner.travel_planner_backend.dto.response.ApiResponse;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpHeaders;

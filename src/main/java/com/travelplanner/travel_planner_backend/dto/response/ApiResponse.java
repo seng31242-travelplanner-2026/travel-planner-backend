@@ -1,4 +1,4 @@
-package com.travelplanner.travel_planner_backend.utils;
+package com.travelplanner.travel_planner_backend.dto.response;
 
 public record ApiResponse<T>(
         boolean success,
