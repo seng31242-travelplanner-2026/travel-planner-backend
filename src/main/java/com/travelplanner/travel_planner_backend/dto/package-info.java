@@ -1,0 +1,2 @@
+/** Data transfer objects. */
+package com.travelplanner.travel_planner_backend.dto;
