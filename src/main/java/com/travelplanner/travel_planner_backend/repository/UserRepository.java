@@ -1,0 +1,10 @@
+package com.travelplanner.travel_planner_backend.repository;
+
+import com.travelplanner.travel_planner_backend.entity.User;
+import java.util.UUID;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+public interface UserRepository extends JpaRepository<User, UUID> {
+
+    boolean existsByEmail(String email);
+}

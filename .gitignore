@@ -34,3 +34,6 @@ build/
 
 ### Empty directory placeholders ###
 .gitkeep
+
+# Uploaded files
+uploads/
