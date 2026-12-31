@@ -7,6 +7,8 @@ public record LoginResponse(
         UUID userId,
         String fullName,
         String email,
-        Role role
+        Role role,
+        String accessToken,
+        String tokenType
 ) {
 }
