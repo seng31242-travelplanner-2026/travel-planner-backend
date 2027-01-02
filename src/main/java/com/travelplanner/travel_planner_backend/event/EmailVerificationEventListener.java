@@ -51,9 +51,26 @@ public class EmailVerificationEventListener {
 
         } catch (MailException ex) {
 
+            Throwable rootCause = ex.getMostSpecificCause();
+            String causeMessage = sanitizeErrorMessage(
+                    rootCause.getMessage() != null ? rootCause.getMessage() : ex.getMessage());
+
             log.error(
-                    "Verification email delivery failed. Error type: {}",
-                    ex.getClass().getSimpleName());
+                    "Verification email delivery failed. Error type: {}, Root cause: {}, Reason: {}",
+                    ex.getClass().getSimpleName(),
+                    rootCause.getClass().getSimpleName(),
+                    causeMessage);
         }
+    }
+
+    private String sanitizeErrorMessage(String message) {
+        if (message == null || message.isBlank()) {
+            return "No error details available";
+        }
+        return message
+                .replaceAll("[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}", "[redacted-email]")
+                .replaceAll("token=[A-Za-z0-9_-]+", "token=[redacted]")
+                .replaceAll("[\\r\\n]+", " ")
+                .trim();
     }
 }

@@ -2,6 +2,7 @@ package com.travelplanner.travel_planner_backend.service.serviceimpl;
 
 import com.travelplanner.travel_planner_backend.service.EmailService;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.mail.MailPreparationException;
 import org.springframework.mail.SimpleMailMessage;
 import org.springframework.mail.javamail.JavaMailSender;
 import org.springframework.stereotype.Service;
@@ -108,10 +109,20 @@ public class EmailServiceImpl implements EmailService {
             String subject,
             String body) {
 
+        if (fromEmail == null || fromEmail.isBlank()) {
+            throw new MailPreparationException(
+                    "Sender email address is not configured. Set MAIL_FROM or MAIL_USERNAME.");
+        }
+
+        if (to == null || to.isBlank()) {
+            throw new MailPreparationException(
+                    "Recipient email address is required.");
+        }
+
         SimpleMailMessage message = new SimpleMailMessage();
 
-        message.setFrom(fromEmail);
-        message.setTo(to);
+        message.setFrom(fromEmail.trim());
+        message.setTo(to.trim());
         message.setSubject(subject);
         message.setText(body);
 
